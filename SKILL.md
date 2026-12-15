@@ -1,6 +1,6 @@
 ---
 name: approval-gate
-description: Stop an AI agent before it spends money, contacts people, publishes, signs up for accounts, shares data, or takes any hard-to-reverse action — and make it ask with exact specifics instead of vague permission. Use before any action that leaves the machine, changes external state, or would embarrass or cost the owner if wrong.
+description: Stop your AI agent before it spends, messages, publishes, signs up, shares, or deletes. No code, no credentials — one Markdown skill.
 license: MIT
 ---
 
