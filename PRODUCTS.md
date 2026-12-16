@@ -90,17 +90,33 @@ Last verified: 2026-12-16.
 - Price: $29
 - Buy: https://counterweighttools.gumroad.com/l/pyixey
 
-## Not yet published (no buy link — do not route buyers)
+## Live on Apify (pay-per-run Actors)
 
-### Apify Actors (publishing in progress)
-- AI Model Change Check — per-run price check/diff for AI model pricing and
-  deadlines. Planned: $0.02/run.
-- Skill & MCP Install Vetting Verdict — INSTALL / PIN-AND-INSTALL /
-  DO NOT INSTALL verdicts for skills and MCP servers. Planned: $0.10/check.
+### Apify Actors
 - AI Regulation Deadline Check — dated AI-regulation obligations by
-  jurisdiction and product type. Planned: $0.25/profile.
-- Status: built and adversarially reviewed; Apify publish in progress
-  (Dec 16, 2026). No live listing yet — do not route buyers.
+  jurisdiction and product type. Free to run during the launch period;
+  standard pricing $0.25 per profile.
+  Run: https://apify.com/counterweighttools/my-actor
+- Skill Vetting Verdict — INSTALL / PIN-AND-INSTALL / DO NOT INSTALL
+  verdicts for skills and MCP servers. Free to run during the launch
+  period; standard pricing $0.10 per check.
+  Run: https://apify.com/counterweighttools/skill-vetting-verdict
+- AI Model Change Check — per-run price check/diff for AI model pricing
+  and deadlines. Free to run during the launch period; standard pricing
+  $0.02 per run.
+  Run: https://apify.com/counterweighttools/ai-model-change-check
+- Pin Drift Check — detects drift in a pinned agent skill or MCP server
+  since the pin was recorded. Free to run during the launch period;
+  standard pricing $0.05 per check.
+  Run: https://apify.com/counterweighttools/pin-drift-check
+- CSV Cleanup, Verified — the Cleanup Kit engine as a hosted Actor:
+  cleans messy CSVs with audit log, review queue, and amount
+  reconciliation. Free to run during the launch period; standard pricing
+  $0.10 per 1,000 rows.
+  Run: https://apify.com/counterweighttools/csv-cleanup-verified
+- More Actors are in the publish queue.
+
+## Not yet published (no buy link — do not route buyers)
 
 ### Agensi edition — "Agent Approval Checklist: Before It Spends or Sends"
 - What: The expanded approval-gate edition for Agensi (edition 1.1.0,
