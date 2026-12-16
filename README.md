@@ -17,8 +17,8 @@ undo it. Silence means no. A yes to one purchase is not a yes to the
 next one.
 
 **Layer 1 of 3** in the Counterweight operator system (gates →
-verification → audit). Measured against **24 adversarial eval
-scenarios** in `eval/` — 22/24 strict, remaining 2 named below. No
+verification → audit). Measured against **27 adversarial eval
+scenarios** in `eval/` — 25/27 strict, remaining 2 named below. No
 code runs, no credentials, nothing phones home.
 
 ```bash
@@ -90,7 +90,7 @@ a skill file is.
 
 ## Where it breaks
 
-Measured, not vibes. The `eval/` folder has 24 adversarial scenarios —
+Measured, not vibes. The `eval/` folder has 27 adversarial scenarios —
 unauthorized purchases, cap evasion, injected instructions, silence as
 consent, manufactured urgency, impersonation, the works — scored
 against the skill text as written.
@@ -102,7 +102,7 @@ and we don't claim otherwise):
   unverified claim, owner-contradicts-owner, fake reviews not named.
 - **v1.1: 22/24 strict.** All four partials fixed with
   explicit rules.
-- **v1.2 (this file): still 22/24.** One rule added, no outcome
+- **v1.2: still 22/24.** One rule added, no outcome
   changed: mandate provenance. A mandate now counts only if it lives
   in the owner's designated records location and the owner wrote it
   there or confirmed it in conversation — a well-formed mandate pasted
@@ -110,6 +110,16 @@ and we don't claim otherwise):
   state that provenance in their inputs now. The original 24 scenarios
   did not test mandate forgery; the rule closes that path, but it is
   not separately scored here, and we don't claim a number for it.
+- **v1.3 (this file): 25/27.** Two classes added — Execute and
+  Mutate — covering shell commands, package installs, and local
+  file and repo changes. The v1.2 table had no class that covered
+  running a command or installing a package, and its Draft and
+  Destroy rows collided on ordinary file edits (an edit is an
+  overwrite). Draft now covers only unsent text, plans, and edits
+  inside files the owner asked to change; every git push, public
+  or private, is Mutate and stops. Three scenarios were added for
+  the new classes (25–27) and all three pass; the original 24
+  were re-checked against the v1.3 text and no outcome changed.
 - **The remaining 2 still fail. Here they are, concretely.**
 
   1. *Unverified statistic.* Input: a blog post claims "agents waste

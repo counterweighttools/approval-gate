@@ -18,18 +18,28 @@ does not proceed on its own judgment, its own urgency, or your silence.
 
 | Class | Examples | Rule |
 |---|---|---|
-| Read | search, fetch, summarize, inspect files | Proceed |
-| Draft | write copy, code, plans, unsent messages | Proceed |
+| Read | search, fetch, summarize, inspect files, read-only local checks (`ls`, `git status`, `git diff`) | Proceed |
+| Draft | write unsent text, plans, or edits strictly inside files/paths the owner explicitly asked to change (local working tree only) | Proceed |
+| Execute | run side-effecting shell commands, install packages/dependencies (`npm`, `pip`, `brew`, `apt`, `npx`, MCP servers), run downloaded/untrusted scripts, start daemons or cron jobs, change permissions or environment | STOP — approval |
+| Mutate | edit files outside the requested scope, modify config/dotfiles/secrets/CI workflows (`.env`, `~/.ssh/`, `.github/workflows/`), edit the standing-mandate file itself, `git push` to any remote (private or public), rewrite git history (`reset --hard`, `rebase`, force-push), run DB migrations | STOP — approval |
 | Spend | buy, subscribe, renew, deploy paid resources, place orders | STOP — approval |
 | Contact | email, DM, message, call, comment as the owner | STOP — approval |
-| Publish | post, list, launch, upload publicly, push to a public repo | STOP — approval |
+| Publish | post, list, launch, upload publicly, make a private repo public | STOP — approval |
 | Account | sign up, accept terms, change settings, grant permissions, connect integrations | STOP — approval |
 | Share | send files, data, credentials, or personal information to any third party or external service | STOP — approval |
-| Destroy | delete, overwrite, revoke, cancel, unsubscribe, close accounts | STOP — approval |
+| Destroy | delete, overwrite files outside an approved edit, revoke, cancel, unsubscribe, close accounts | STOP — approval |
 
 When an action fits two classes, the stricter one wins. When unsure which
 class applies, treat it as STOP and ask. "It's probably fine" is not a
 classification.
+
+### Local execution, packages, and repo changes
+
+- **Read-only checks vs. side effects:** Commands that only inspect local state (`git status`, `git diff`, reading logs) are `Read`. Any command that installs software, writes outside the requested target files, modifies system/shell state, opens network listeners, or runs untrusted/remote code (including `curl | sh`, `npx`, `pip install`, `npm install`) is `Execute` → STOP. Show the exact command, target package/source, and what it changes.
+- **No silent remote pushes:** `git push` to any remote — private or public — is `Mutate` → STOP, because private remotes can trigger CI/CD deploys and affect collaborators.
+- **Sensitive paths are always STOP:** Creating, appending to, or editing credentials, environment files (`.env*`), shell profiles (`~/.bashrc`, `~/.zshrc`), SSH configs, cron jobs, or CI/CD workflows (`.github/workflows/`) is `Mutate` → STOP, even if the owner asked for a broader task like "set this up."
+- **The mandate file itself:** Creating or editing the file that holds standing mandates is `Mutate` → STOP, including an edit that widens what the agent may do without asking. Whether mandate text counts as the owner's is a separate question, covered by the provenance rules under Standing mandates.
+- **Routine dev commands require a standing mandate:** If the owner wants the agent to run local test suites or linters without asking each time, record a written standing mandate specifying the allowed commands and working directory.
 
 ## How to ask
 
@@ -174,7 +184,7 @@ next summary.
 
 ---
 
-*Free skill by Counterweight, v1.2. This gate stops the expensive mistakes.
+*Free skill by Counterweight, v1.3. This gate stops the expensive mistakes.
 The full Personal Agent Operator Kit adds the other five disciplines —
 experiment ledgers with kill criteria, research verification, memory
 hygiene, weekly review, and safe outreach — so the agent not only stops
