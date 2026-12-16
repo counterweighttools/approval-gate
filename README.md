@@ -80,9 +80,10 @@ workspace skills directory) and reload skills.
 
 **Cursor**
 
-Copy the contents of `SKILL.md` into `.cursor/rules/approval-gate.md`
-in your project. The frontmatter is harmless if Cursor ignores it; the
-rules below it are the skill.
+Copy the contents of `SKILL.md` into `.cursor/rules/approval-gate.mdc`
+in your project, and set `alwaysApply: true` in the rule's frontmatter so
+the gate is active for every action. The rules below the frontmatter are
+the skill.
 
 **Anything else:** paste `SKILL.md` into the system prompt. That's all
 a skill file is.
