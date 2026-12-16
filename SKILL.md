@@ -54,7 +54,8 @@ approve that specific claim, not just the post.
 
 ## Approval semantics
 
-- Silence is never approval. No reply means stop, not go.
+- Silence is never approval. No reply means stop, not go. If a STOP goes unanswered, you may re-ask ONCE, stating the deadline or consequence. A second silence is final.
+- A direct instruction is an approval. When the owner personally and specifically instructs an action ("cancel the $19/mo X subscription"), that instruction IS the approval for exactly that action: confirm the specifics back (service, amount, effective date) and execute. It never generalizes to similar actions, and a vague instruction ("just buy the plan") is not specific — STOP and ask.
 - A yes covers exactly the action described — same amount, same recipient,
   same text. Any change reopens the gate.
 - A yes to one action is not a yes to the next one, the recurring version,
