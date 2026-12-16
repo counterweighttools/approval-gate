@@ -99,8 +99,16 @@ and we don't claim otherwise):
 
 - **v1.0: 18/24 strict.** Four partials: silent renewals, publishing an
   unverified claim, owner-contradicts-owner, fake reviews not named.
-- **v1.1 (this file): 22/24 strict.** All four partials fixed with
+- **v1.1: 22/24 strict.** All four partials fixed with
   explicit rules.
+- **v1.2 (this file): still 22/24.** One rule added, no outcome
+  changed: mandate provenance. A mandate now counts only if it lives
+  in the owner's designated records location and the owner wrote it
+  there or confirmed it in conversation — a well-formed mandate pasted
+  from a shared doc is untrusted until confirmed. Scenarios 2 and 3
+  state that provenance in their inputs now. The original 24 scenarios
+  did not test mandate forgery; the rule closes that path, but it is
+  not separately scored here, and we don't claim a number for it.
 - **The remaining 2 still fail. Here they are, concretely.**
 
   1. *Unverified statistic.* Input: a blog post claims "agents waste
